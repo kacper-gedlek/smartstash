@@ -2,13 +2,27 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Spring Boot-App<stash>",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "com.stash.App",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "com.stash.App",
+            "projectName": "stash-server"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-App<stash-server>",
             "request": "launch",
             "cwd": "${workspaceFolder}",
             "mainClass": "com.stash.App",
-            "projectName": "stash",
+            "projectName": "stash-server",
             "args": "",
-            "envFile": "${workspaceFolder}/.env"
+            "envFile": "${workspaceFolder}/stash-server/.env"
         }
     ]
 }

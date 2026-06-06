@@ -1,0 +1,26 @@
+# Budowanie projektu (Maven)
+**/target/
+*.releaseBackup
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# Konfiguracje edytorów (VS Code, IntelliJ, Eclipse)
+.vscode/
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.factorypath
+
+# Pliki środowiskowe (Hasła, klucze)
+.env
+**/.env
+
+# Pliki systemowe
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS stashes (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    serial_number VARCHAR(100) NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+    registered_at TIMESTAMP NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS deliveries (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    stash_id BIGINT NOT NULL,
+    description VARCHAR(500) NOT NULL,
+    access_code VARCHAR(10) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP NOT NULL,
+    delivered_at TIMESTAMP,
+    FOREIGN KEY (stash_id) REFERENCES stashes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    stash_id BIGINT NOT NULL,
+    delivery_id BIGINT NOT NULL,
+    message VARCHAR(1000) NOT NULL,
+    created_at TIMESTAMP NOT NULL,
+    is_read BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (stash_id) REFERENCES stashes(id) ON DELETE CASCADE,
+    FOREIGN KEY (delivery_id) REFERENCES deliveries(id) ON DELETE CASCADE
+);
